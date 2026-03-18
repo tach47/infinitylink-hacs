@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "InfinityLink Battery Charger",
+        "description": "Select your charger from the list of discovered devices.",
+        "data": {
+          "address": "Device"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "InfinityLink Battery Charger",
+        "description": "Set up {name}?"
+      }
+    },
+    "abort": {
+      "already_configured": "This charger is already configured.",
+      "no_devices_found": "No InfinityLink chargers found nearby. Make sure the charger is powered on and within Bluetooth range."
+    }
+  }
+}

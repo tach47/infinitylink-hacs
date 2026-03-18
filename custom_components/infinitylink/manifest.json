@@ -1,0 +1,23 @@
+{
+  "domain": "infinitylink",
+  "name": "InfinityLink Battery Charger",
+  "version": "1.0.0",
+  "config_flow": true,
+  "documentation": "https://github.com/tach47/infinitylink-hacs",
+  "issue_tracker": "https://github.com/tach47/infinitylink-hacs/issues",
+  "dependencies": ["bluetooth"],
+  "bluetooth": [
+    {
+      "service_uuid": "0000fff0-0000-1000-8000-00805f9b34fb"
+    },
+    {
+      "local_name": "ECOBOXX*"
+    },
+    {
+      "local_name": "ProvistaCharger*"
+    }
+  ],
+  "codeowners": ["@tach47"],
+  "iot_class": "local_push",
+  "requirements": []
+}
