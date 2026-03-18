@@ -1,0 +1,27 @@
+# Reverse engineering artifacts — not for the repo
+apk_extracted/
+decompiled/
+jadx/
+jadx12/
+jadx.zip
+jadx12.zip
+infinitylink.apk
+*.py
+jadx_out.txt
+jadx_err.txt
+
+# Claude session data
+.claude/
+
+# Reverse engineering helper scripts (root-level only)
+/parse_ble.py
+/parse_ble2.py
+/parse_ble3.py
+/parse_adv.py
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Allow integration Python files
+!custom_components/**/*.py
