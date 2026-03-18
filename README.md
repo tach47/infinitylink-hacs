@@ -5,8 +5,6 @@
 
 Integrates the **ECOBOXX InfinityLink** family of smart Bluetooth battery chargers with Home Assistant via the built-in Bluetooth stack — including **ESPHome BT proxies**.
 
-Reverse engineered from the official `InfinityLink` Android app (`com.provista.blecharger`).
-
 ---
 
 ## Supported Devices
@@ -139,7 +137,6 @@ HA will automatically detect the charger via Bluetooth advertisement if it sees 
 The integration connects via GATT (BLE) to the charger and:
 1. Sends a "request real-time data" command every **10 seconds**
 2. Receives a 30-byte notification containing voltage, current, power, temperature, charging stage, gear, and status flags
-3. Parses the response using the protocol reverse-engineered from the official app
 
 ### BLE Protocol Summary
 
