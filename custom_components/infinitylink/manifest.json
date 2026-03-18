@@ -1,7 +1,7 @@
 {
   "domain": "infinitylink",
   "name": "Bluetooth Vehicle Battery Trickle Charger",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "config_flow": true,
   "documentation": "https://github.com/tach47/infinitylink-hacs",
   "issue_tracker": "https://github.com/tach47/infinitylink-hacs/issues",
