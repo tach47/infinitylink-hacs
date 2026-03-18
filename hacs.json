@@ -1,4 +1,4 @@
 {
-  "name": "InfinityLink Battery Charger",
-  "render_readme": true
+  "name": "Bluetooth Vehicle Battery Trickle Charger",
+  "homeassistant": "2023.9.0"
 }

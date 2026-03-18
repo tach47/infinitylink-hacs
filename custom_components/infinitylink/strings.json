@@ -2,20 +2,20 @@
   "config": {
     "step": {
       "user": {
-        "title": "InfinityLink Battery Charger",
-        "description": "Select your charger from the list of discovered devices.",
+        "title": "Bluetooth Vehicle Battery Trickle Charger",
+        "description": "Compatible with ECOBOXX INFB00x series chargers.",
         "data": {
           "address": "Device"
         }
       },
       "bluetooth_confirm": {
-        "title": "InfinityLink Battery Charger",
-        "description": "Set up {name}?"
+        "title": "Bluetooth Vehicle Battery Trickle Charger",
+        "description": "Set up **{name}**?"
       }
     },
     "abort": {
       "already_configured": "This charger is already configured.",
-      "no_devices_found": "No InfinityLink chargers found nearby. Make sure the charger is powered on and within Bluetooth range."
+      "no_devices_found": "No InfinityLink compatible chargers found nearby. Make sure the charger is powered on and within Bluetooth range."
     }
   }
 }

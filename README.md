@@ -1,4 +1,4 @@
-# InfinityLink Battery Charger — Home Assistant Integration
+# Bluetooth Vehicle Battery Trickle Charger — Home Assistant Integration
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
 [![HA Version](https://img.shields.io/badge/Home%20Assistant-2023.9%2B-blue.svg)](https://www.home-assistant.io)
