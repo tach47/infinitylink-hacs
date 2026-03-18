@@ -132,6 +132,24 @@ ALARM_CODES = {
     6: "Battery Fault",
 }
 
+# ── OTA / firmware update ─────────────────────────────────────────────────────
+OTA_ENDPOINT = "http://119.23.136.169:10005/App/getOta"
+
+# Maps product_type integer → base proModel string used by the OTA API.
+# Source: b2/b.java  a(productName, bleName) method
+PRODUCT_API_NAMES: dict[int, str] = {
+    0: "PCC140",   # INFB004
+    1: "PCC180",   # INFB008
+    2: "PCC040",   # INFB004-US
+    3: "PCC080",   # INFB008-US
+    4: "PCC160",   # INFB016
+    5: "PCC240",   # INFB016-US
+}
+
+# Suffix appended when the BLE advertisement name contains "ECOBOXX".
+# Note: "EocoBoxx" is a typo in the original app that the server mirrors exactly.
+OTA_ECOBOXX_SUFFIX = "_EocoBoxx"
+
 # ── Polling ───────────────────────────────────────────────────────────────────
 POLL_INTERVAL_SECONDS = 10
 CONNECTION_TIMEOUT    = 20

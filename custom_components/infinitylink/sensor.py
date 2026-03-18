@@ -12,6 +12,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
+    EntityCategory,
     UnitOfElectricCurrent,
     UnitOfElectricPotential,
     UnitOfPower,
@@ -29,6 +30,12 @@ from .protocol import RealTimeData
 @dataclass(frozen=True)
 class InfinityLinkSensorDescription(SensorEntityDescription):
     value_fn: Callable[[RealTimeData], Optional[str | int | float]] = lambda d: None
+
+
+@dataclass(frozen=True)
+class InfinityLinkDiagnosticSensorDescription(SensorEntityDescription):
+    """Description for sensors whose value comes from the coordinator (not RealTimeData)."""
+    coordinator_fn: Callable[[InfinityLinkCoordinator], Optional[str]] = lambda c: None
 
 
 SENSOR_DESCRIPTIONS: tuple[InfinityLinkSensorDescription, ...] = (
@@ -125,6 +132,25 @@ SENSOR_DESCRIPTIONS: tuple[InfinityLinkSensorDescription, ...] = (
     ),
 )
 
+DIAGNOSTIC_SENSOR_DESCRIPTIONS: tuple[InfinityLinkDiagnosticSensorDescription, ...] = (
+    InfinityLinkDiagnosticSensorDescription(
+        key="fw_pcc",
+        name="Charger Firmware",
+        icon="mdi:chip",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=True,
+        coordinator_fn=lambda c: c.fw_pcc,
+    ),
+    InfinityLinkDiagnosticSensorDescription(
+        key="fw_ble",
+        name="BLE Module Firmware",
+        icon="mdi:bluetooth",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=True,
+        coordinator_fn=lambda c: c.fw_ble,
+    ),
+)
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -132,10 +158,15 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     coordinator: InfinityLinkCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities(
+    entities: list = [
         InfinityLinkSensor(coordinator, description)
         for description in SENSOR_DESCRIPTIONS
-    )
+    ]
+    entities += [
+        InfinityLinkDiagnosticSensor(coordinator, description)
+        for description in DIAGNOSTIC_SENSOR_DESCRIPTIONS
+    ]
+    async_add_entities(entities)
 
 
 class InfinityLinkSensor(CoordinatorEntity[InfinityLinkCoordinator], SensorEntity):
@@ -159,6 +190,27 @@ class InfinityLinkSensor(CoordinatorEntity[InfinityLinkCoordinator], SensorEntit
         if self.coordinator.data is None:
             return None
         return self.entity_description.value_fn(self.coordinator.data)
+
+
+class InfinityLinkDiagnosticSensor(CoordinatorEntity[InfinityLinkCoordinator], SensorEntity):
+    """Sensor for coordinator-level metadata (firmware versions etc.)."""
+
+    entity_description: InfinityLinkDiagnosticSensorDescription
+    _attr_has_entity_name = True
+
+    def __init__(
+        self,
+        coordinator: InfinityLinkCoordinator,
+        description: InfinityLinkDiagnosticSensorDescription,
+    ) -> None:
+        super().__init__(coordinator)
+        self.entity_description = description
+        self._attr_unique_id = f"{coordinator._address}_{description.key}"
+        self._attr_device_info = _device_info(coordinator)
+
+    @property
+    def native_value(self) -> Optional[str]:
+        return self.entity_description.coordinator_fn(self.coordinator)
 
 
 def _device_info(coordinator: InfinityLinkCoordinator) -> dict:
