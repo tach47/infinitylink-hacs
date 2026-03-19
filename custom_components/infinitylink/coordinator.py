@@ -101,7 +101,7 @@ class InfinityLinkCoordinator(DataUpdateCoordinator[RealTimeData]):
         """Send metadata queries; results arrive via notifications."""
         for pkt in (cmd_get_product_type(), cmd_get_fw_pcc(), cmd_get_fw_ble()):
             try:
-                await client.write_gatt_char(WRITE_UUID, pkt, response=True)
+                await client.write_gatt_char(WRITE_UUID, pkt, response=False)
                 await asyncio.sleep(0.3)
             except BleakError as err:
                 _LOGGER.warning("Metadata fetch error: %s", err)
